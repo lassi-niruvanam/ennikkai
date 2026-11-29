@@ -1,4 +1,7 @@
 {
   "extends": "./tsconfig.json",
-  "exclude": ["**/*.சோதனை.ts"]
+  "compilerOptions": {
+    "rootDir": "./மூலம்"
+  },
+  "exclude": ["சோதனை"]
 }

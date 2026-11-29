@@ -1,12 +1,10 @@
 allowBuilds:
-  '@ipshipyard/node-datachannel': false
-  aws-sdk: false
+  bun: true
   classic-level: true
+  deno: true
+  esbuild: true
   iso-constants@https://codeload.github.com/inverted-capital/iso-constants/tar.gz/2af6fdfb2cacaa03ebd58543703918783e62649f: true
   node-datachannel: true
   unrs-resolver: true
-
-overrides:
-  xlsx: "@e965/xlsx"
 
 blockExoticSubdeps: false

@@ -1,23 +1,34 @@
 {
   "name": "ennikkai",
-  "version": "2.3.7",
+  "version": "3.0.0",
   "description": "எண் மொழிபெயர்ப்பு",
   "type": "module",
   "types": "./விநியோகம்/குறியீட்டு.d.ts",
   "exports": "./விநியோகம்/குறியீட்டு.js",
   "scripts": {
+    "nettoyer": "rimraf dist",
+    "compiler": "pnpm copierDonnées && pnpm versioner && pnpm nettoyer && pnpm tsc -p tsconfig.json",
+    "compiler:prod": "pnpm copierDonnées && pnpm versioner && pnpm formatter && pnpm nettoyer && pnpm tsc -p tsconfig.build.json",
+    "test:node": "pnpm compiler && pnpm test:node:sans-compiler",
+    "test:node:sans-compiler": "pnpm aegir test -t node -f \"விநியோகம்/**/*.சோதனை.js\" --cov -- --exit",
+    "test:déno": "pnpm compiler && pnpm test:déno:sans-compiler",
+    "test:déno:sans-compiler": "pnpm aegir test -t deno -f \"விநியோகம்/**/*.சோதனை.js\" --cov -- --exit",
+    "test:navig": "pnpm compiler && pnpm test:navig:sans-compiler",
+    "test:navig:sans-compiler": "pnpm aegir test -t browser -f \"விநியோகம்/**/*.சோதனை.js\" --cov",
+    "test:électron-principal": "pnpm compiler && pnpm test:électron-principal:sans-compiler",
+    "test:électron-principal:sans-compiler": "pnpm aegir test -t electron-main -f \"விநியோகம்/**/*.சோதனை.js\" --cov",
+    "test:électron-rendu": "pnpm compiler && pnpm test:électron-rendu:sans-compiler",
+    "test:électron-rendu:sans-compiler": "pnpm aegir test -t electron-renderer -f \"விநியோகம்/**/*.சோதனை.js\" --cov",
+    "சோதனை": "pnpm compiler && pnpm test:node:sans-compiler && pnpm test:navig:sans-compiler",
     "copierDonnées": "cp ../வளங்கள்/தகவல்கள்.json மூலம்/தகவல்கள்.json",
-    "nettoyer": "rimraf விநியோகம்",
-    "compiler": "pnpm copierDonnées && pnpm versioner && pnpm nettoyer && pnpm tspc -p tsconfig.build.json",
-    "சோதனை": "pnpm copierDonnées && node --no-warnings --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "publier": "pnpm சோதனை && pnpm compiler:prod && (git commit -a -m 'version' || true) && pnpm stage publish",
     "couverture": "pnpm சோதனை -- --coverage",
     "formatter": "pnpm prettier --ignore-path .gitignore --write \"**/*.+(js|ts|json)\" && pnpm eslint மூலம் --fix",
-    "publier": "pnpm சோதனை && pnpm compiler && (git commit -a -m 'version' || true) && pnpm publish",
     "versioner": "pnpm genversion  --es6 --semi மூலம்/பதிப்பு.ts"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/julienmalard/ennikkai.git"
+    "url": "git+https://github.com/lassi-niruvanam/ennikkai.git"
   },
   "keywords": [
     "எண்ணிக்கை"
@@ -25,31 +36,27 @@
   "author": "ஜூலீஎன் ஜான் மலர் அதம்",
   "license": "AGPL-3.0-or-later",
   "bugs": {
-    "url": "https://github.com/julienmalard/ennikkai/issues"
+    "url": "https://github.com/lassi-niruvanam/ennikkai/issues"
   },
-  "homepage": "https://github.com/julienmalard/ennikkai#readme",
+  "homepage": "https://github.com/lassi-niruvanam/ennikkai#readme",
   "devDependencies": {
-    "@constl/ipa": "^1.6.24",
     "@eslint/js": "^10.0.1",
     "@types/jest": "^30.0.0",
-    "@typescript-eslint/eslint-plugin": "^8.68.0",
-    "@typescript-eslint/parser": "^8.68.0",
-    "eslint": "^10.9.1",
-    "eslint-config-prettier": "^10.1.8",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "aegir": "^48.2.0",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import": "^2.32.0",
     "genversion": "^3.2.0",
-    "globals": "^17.11.0",
-    "jest": "^30.4.2",
-    "prettier": "^3.9.6",
-    "rimraf": "^6.1.3",
-    "ts-jest": "^29.4.12",
-    "ts-patch": "^4.0.1",
-    "tsconfig-paths": "^4.2.0",
-    "tscpaths": "^0.0.9",
+    "globals": "^17.14.0",
+    "prettier": "^3.10.1",
+    "rimraf": "^6.1.4",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.68.0",
-    "typescript-transform-paths": "^4.0.0"
+    "typescript-eslint": "^8.74.0"
   },
   "jest": {
     "transform": {

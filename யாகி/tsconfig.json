@@ -1,37 +1,13 @@
 {
+  "extends": "aegir/src/config/tsconfig.aegir.json",
   "compilerOptions": {
-    "allowJs": false,
-    "declaration": true,
-    "esModuleInterop": true,
-    "incremental": true,
-    "importHelpers": true,
-    "isolatedModules": true,
-    "jsx": "react",
-    "lib": ["dom", "esnext"],
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "noFallthroughCasesInSwitch": true,
-    "noImplicitReturns": true,
-    "paths": {
-      "@/*": ["./மூலம்/*"]
-    },
-    "outDir": "./விநியோகம்",
-    "rootDir": "./மூலம்",
-    "sourceMap": true,
-    "strict": true,
-    "strictPropertyInitialization": true,
-    "strictNullChecks": true,
+    "rootDir": ".",
+    "outDir": "விநியோகம்",
     "target": "esnext",
-    "useUnknownInCatchVariables": false,
-
+    "module": "nodenext",
     "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "experimentalDecorators": true,
-
-    "plugins": [
-      { "transform": "typescript-transform-paths" },
-      { "transform": "typescript-transform-paths", "afterDeclarations": true }
-    ]
+    "esModuleInterop": true,
+    "experimentalDecorators": true
   },
-  "include": ["மூலம்"]
+  "include": ["மூலம்", "சோதனைகள்", "மூலம்/**/*.json"]
 }
