@@ -3,5 +3,5 @@
   "compilerOptions": {
     "rootDir": "./மூலம்"
   },
-  "exclude": ["சோதனை"]
+  "exclude": ["சோதனைகள்"]
 }
