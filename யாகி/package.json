@@ -6,7 +6,7 @@
   "types": "./விநியோகம்/குறியீட்டு.d.ts",
   "exports": "./விநியோகம்/குறியீட்டு.js",
   "scripts": {
-    "nettoyer": "rimraf dist",
+    "nettoyer": "rimraf விநியோகம்",
     "compiler": "pnpm copierDonnées && pnpm versioner && pnpm nettoyer && pnpm tsc -p tsconfig.json",
     "compiler:prod": "pnpm copierDonnées && pnpm versioner && pnpm formatter && pnpm nettoyer && pnpm tsc -p tsconfig.build.json",
     "test:node": "pnpm compiler && pnpm test:node:sans-compiler",
