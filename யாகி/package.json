@@ -47,7 +47,7 @@
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
     "aegir": "^48.2.0",
-    "eslint": "^10.16.0",
+    "eslint": "^9.39.5",
     "eslint-config-prettier": "^10.1.9",
     "eslint-import-resolver-typescript": "^4.4.5",
     "eslint-plugin-import": "^2.32.0",
@@ -59,36 +59,9 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   },
-  "jest": {
-    "transform": {
-      "(.*).ts$": [
-        "ts-jest",
-        {
-          "useESM": true
-        }
-      ]
-    },
-    "preset": "ts-jest/presets/default-esm",
-    "moduleNameMapper": {
-      "^@/(.*).js$": "<rootDir>/மூலம்/$1",
-      "^@/(.*)$": "<rootDir>/மூலம்/$1"
-    },
-    "testMatch": [
-      "**/*.சோதனை.ts"
-    ],
-    "testEnvironment": "node"
-  },
   "dependencies": {
     "deepmerge": "^4.3.1",
     "events": "^3.3.0",
     "tiny-typed-emitter": "^2.1.0"
-  },
-  "peerDependencies": {
-    "@lassi-js/kili": "^0.4.1"
-  },
-  "peerDependenciesMeta": {
-    "@lassi-js/kili": {
-      "optional": true
-    }
   }
 }
